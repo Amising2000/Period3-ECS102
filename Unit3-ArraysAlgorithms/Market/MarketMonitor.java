@@ -15,12 +15,12 @@ public class MarketMonitor {
         priceSum = 0;
     }
 
-    public void processTick(String price){
-        
+    public void processTick(String price) {
+
     }
 
-    public double getAveragePrice(){
-        return priceSum/totalTicks;
+    public double getAveragePrice() {
+        return priceSum / totalTicks;
     }
 
     public String toString() {
