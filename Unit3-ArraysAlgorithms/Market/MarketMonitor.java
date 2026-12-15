@@ -1,26 +1,45 @@
 public class MarketMonitor {
-    double currentPrice;
-    double tickChange;
-    double highestPrice;
-    double lowestPrice;
-    int totalTicks;
-    double priceSum;
+    private double currentPrice;
+    private double tickChange;
+    private double lowestPrice;
+    private double highestPrice;
+    private int totalTicks;
+    private double priceSum;
 
     public MarketMonitor() {
+        totalTicks = 0;
         currentPrice = 0;
         tickChange = 0;
         highestPrice = 0;
         lowestPrice = 0;
-        totalTicks = 0;
         priceSum = 0;
     }
 
-    public void processTick(String price) {
-
+    public double getAveragePrice() {
+        if (totalTicks == 0) {
+            return 0;
+        }
+        return priceSum / totalTicks;
     }
 
-    public double getAveragePrice() {
-        return priceSum / totalTicks;
+    public void processTick(double price) {
+        totalTicks++;
+        if (totalTicks == 1) {
+            tickChange = 0;
+            highestPrice = price;
+            lowestPrice = price;
+        } else {
+            tickChange = price - currentPrice;
+            if (price > highestPrice) {
+                highestPrice = price;
+            }
+            if (price < lowestPrice) {
+                lowestPrice = price;
+            }
+        }
+        currentPrice = price;
+        priceSum += price;
+
     }
 
     public String toString() {

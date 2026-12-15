@@ -29,6 +29,7 @@ public class PriceFeed {
     public PriceFeed(String symbol) {
         this.symbol = symbol.toUpperCase();
         first = true;
+        // System.out.println("Key: " + API_KEY);
     }
 
     // Finnhub response: {"c":189.84,"d":1.2,"dp":0.63,...}
@@ -64,6 +65,11 @@ public class PriceFeed {
     }
 
     public static void main(String[] args) {
-
+        PriceFeed priceFeed = new PriceFeed("AAPL");
+        try {
+            System.out.println(priceFeed.fetchPrice());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
