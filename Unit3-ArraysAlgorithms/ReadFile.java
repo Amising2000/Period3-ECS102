@@ -22,11 +22,11 @@ public class ReadFile {
 
     }
 
-    public String youngest(){
+    public String youngest() {
         int max = days[0];
         int maxIndex = 0;
-        for (int i = 0; i<days.length; i++){
-            if (days[i]>max){
+        for (int i = 0; i < days.length; i++) {
+            if (days[i] > max) {
 
             }
         }
@@ -36,12 +36,9 @@ public class ReadFile {
 
     public static void main(String[] args) {
         try {
-            ReadFile r = new ReadFile("C:\Users\Rajan1\OneDrive\Desktop\Period3-ECS102\Unit3-ArraysAlgorithms\names.txt");
-            System.out.println(r.youngest())
+            ReadFile r = new ReadFile("Unit3-ArraysAlgorithms\names.txt");
+            System.out.println(r.youngest());
         } catch (FileNotFoundException e) {
-
         }
-
     }
-
 }
