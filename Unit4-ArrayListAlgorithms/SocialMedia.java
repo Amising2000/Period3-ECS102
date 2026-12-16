@@ -11,19 +11,44 @@ public class SocialMedia {
     // + main(args : String[]) : void 5pts
     // ______________________________________________________
     // postsWithLength(minLength: int): int
-    // Find the hashtag that is min  certain length
-    // postsWithHashtag(hashtag: String): ArrayList<String>  
+    // Find the hashtag that is min certain length
+    // postsWithHashtag(hashtag: String): ArrayList<String>
     // Find all posts that contain a specific hashtag.
 
     private ArrayList<String> posts;
 
-    public SocialMedia(String filename){
+    public SocialMedia(String filename) {
         posts = FileOperator.getStringData(filename);
     }
 
-    public int postsWithLength(int minLength){
+    public int postsWithLength(int minLength) {
         int count = 0;
-        
+        // for (int i = 0; i < posts.size(); i++) {
+        //     String post = posts.get(i);
+        //     if (post.length() >= minLength){
+        //         count++;
+        // }
+
+        for (String p : posts) {
+            if (p.length() >= minLength) {
+                count++;
+            }
+        }
         return count;
+    }
+
+    public ArrayList<String> postsWithHashtag(String hashtag) {
+        ArrayList<String> list = new ArrayList<>();
+        for (String p : posts) {
+            if (p.indexOf(hashtag) != -1){
+                list.add(p);
+            }
+        }
+        return  list;
+    }
+
+    public static void main(String[] args) {
+        SocialMedia s1 = new SocialMedia("Unit4-ArrayListAlgorithms\\sample1.txt");
+        System.out.println(s1.postsWithLength(25));
     }
 }
