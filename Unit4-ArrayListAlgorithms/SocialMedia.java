@@ -50,5 +50,10 @@ public class SocialMedia {
     public static void main(String[] args) {
         SocialMedia s1 = new SocialMedia("Unit4-ArrayListAlgorithms\\sample1.txt");
         System.out.println(s1.postsWithLength(25));
+        System.out.println(s1.postsWithHashtag("#Java"));
+
+        SocialMedia s2 = new SocialMedia("Unit4-ArrayListAlgorithms\\sample2.txt");
+        System.out.println(s2.postsWithLength(5));
+        System.out.println(s2.postsWithHashtag("#MCU"));
     }
 }
